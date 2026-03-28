@@ -1,0 +1,51 @@
+/* EDITOR COM SCROLL */
+#editor-container { 
+    display: flex; 
+    flex-direction: column; 
+    background: var(--painel); 
+    overflow: hidden; /* Impede o painel de crescer além da tela */
+}
+
+#text-area-zen { 
+    flex: 1; 
+    background: transparent; 
+    border: none; 
+    padding: 25px; 
+    color: #a5d6ff; 
+    font-size: 16px; 
+    outline: none; 
+    resize: none; 
+    line-height: 1.6;
+    overflow-y: auto; /* ATIVA O SCROLL VERTICAL */
+    scrollbar-width: thin;
+    scrollbar-color: var(--neon) transparent;
+}
+
+/* TERMINAL COM SCROLL */
+#terminal-output { 
+    flex: 1; 
+    padding: 20px; 
+    overflow-y: auto; /* ATIVA O SCROLL VERTICAL */
+    font-size: 13px; 
+    display: flex;
+    flex-direction: column;
+    scrollbar-width: thin;
+    scrollbar-color: var(--neon) transparent;
+}
+
+/* ESTILO PARA NAVEGADORES EDGE/CHROME (WEBKIT) */
+#text-area-zen::-webkit-scrollbar, 
+#terminal-output::-webkit-scrollbar {
+    width: 6px;
+}
+
+#text-area-zen::-webkit-scrollbar-thumb, 
+#terminal-output::-webkit-scrollbar-thumb {
+    background-color: var(--neon);
+    border-radius: 10px;
+}
+
+#text-area-zen::-webkit-scrollbar-track, 
+#terminal-output::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+}

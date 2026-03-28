@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Zen IDE v3.0 | 2026 Edition</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="main-grid">
+        <div id="editor-container">
+            <div class="header-label">ZEN_EDITOR_UNIT (settings.h)</div>
+            <textarea id="text-area-zen" spellcheck="false" placeholder="// Escreva seu código Zen..."></textarea>
+            <div class="footer-actions">
+                <button onclick="baixarArquivo()">SALVAR .H</button>
+                <button onclick="analisarCodigo()" id="btn-run">ANALISAR NO CORE</button>
+            </div>
+        </div>
+
+        <div id="core-container">
+            <div class="header-label">ZEN_AI_CORE (GEMINI-3)</div>
+            
+            <div id="bandlab-mini">
+                <canvas id="ZEN_SCOPE"></canvas>
+                <div id="synth-keys">
+                    <button onclick="ativarAudio()" class="pwr-btn">ON/OFF</button>
+                    <button onmousedown="tocar(261.63)" onmouseup="parar()">C</button>
+                    <button onmousedown="tocar(293.66)" onmouseup="parar()">D</button>
+                    <button onmousedown="tocar(329.63)" onmouseup="parar()">E</button>
+                    <button onmousedown="tocar(392.00)" onmouseup="parar()">G</button>
+                </div>
+            </div>
+
+            <div id="terminal-output">
+                <div style="color: var(--neon);">[SISTEMA] Conectado ao Gemini 3 Flash.</div>
+            </div>
+
+            <div id="terminal-input-bar">
+                <span>&gt;</span>
+                <input type="text" id="ai-input" placeholder="Pergunte algo sobre o código..." autocomplete="off">
+            </div>
+        </div>
+    </div>
+    <script src="main.js"></script>
+</body>
+</html>
